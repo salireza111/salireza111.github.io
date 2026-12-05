@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,900");
+
+:root {
+    color-scheme: light;
+    --ink: #293c43;
+    --muted: #46636a;
+    --line: #94b2b6;
+    --strong-line: #4d7980;
+    --surface: #f7ffffa6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    color: var(--ink);
+    background:
+        url("images/overlay.svg") center / cover no-repeat,
+        #e0ffff url("images/bg.jpg") center / cover no-repeat;
+    font: 1rem/1.5 "Source Sans Pro", system-ui, sans-serif;
+}
+
+h1, p, ul {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--strong-line);
+    outline-offset: 4px;
+    border-radius: 0.22rem;
+}
+
+.home {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    text-align: center;
+}
+
+.profile {
+    align-self: center;
+    margin-inline: auto;
+    width: min(62rem, 100% - 2rem);
+    padding-block: 2.5rem;
+}
+
+.profile h1 {
+    font-size: clamp(2.6rem, 6.1vw, 4.75rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+}
+
+.profile h1 span {
+    white-space: nowrap;
+}
+
+.programme {
+    margin-top: 1.25rem;
+    font-size: clamp(1.2rem, 2.25vw, 1.45rem);
+    font-weight: 600;
+}
+
+.affiliation {
+    margin-top: 0.12rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.7vw, 1.15rem);
+}
+
+.fellowship {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.fellowship a {
+    text-decoration-color: var(--strong-line);
+}
+
+.profile-links {
+    margin-top: 1.8rem;
+}
+
+.profile-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem clamp(0.55rem, 1.5vw, 1.15rem);
+    padding: 0;
+    list-style: none;
+}
+
+.profile-links a {
+    display: grid;
+    justify-items: center;
+    gap: 0.42rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-icon {
+    display: grid;
+    width: clamp(2.65rem, 13vw, 4.125rem);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: clamp(1rem, 4.1vw, 1.4rem);
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.profile-links a:is(:hover, :focus-visible) .link-icon {
+    border-color: var(--strong-line);
+    background: #fff;
+}
+
+.profile-links a:is(:hover, :focus-visible) {
+    color: var(--ink);
+}
+
+.credit {
+    padding: 0.75rem 1rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.cv-shell {
+    width: min(67rem, 100% - 2.5rem);
+    margin-inline: auto;
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.home-link {
+    color: var(--muted);
+}
+
+.cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.15rem 2rem;
+    margin-block: 1.6rem;
+}
+
+.cv-header h1 {
+    font-size: clamp(2.15rem, 6vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1;
+}
+
+.cv-header p {
+    margin-top: 0.28rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.7rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--strong-line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: #fff;
+}
+
+.cv-frame {
+    display: block;
+    width: 100%;
+    height: clamp(25rem, 76vh, 68rem);
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: #fff;
+}
+
+@media (max-width: 40rem) {
+    .cv-frame {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link-icon {
+        transition: none;
+    }
+}
